@@ -46,8 +46,8 @@ carries its own `baseUrl`, so no environment import is needed to point it at `ht
 The domain events view shows the commands that raise each event and the aggregate that owns it. No consumer reacts
 to them yet.
 
-Sources: [cheap-delivery-flow.html](docs/diagrams/cheap-delivery-flow.html),
-[cheap-delivery-events.html](docs/diagrams/cheap-delivery-events.html).
+Sources: [cheap-delivery-flow.toml](docs/diagrams/cheap-delivery-flow.toml),
+[cheap-delivery-events.toml](docs/diagrams/cheap-delivery-events.toml).
 
 ### Use cases
 

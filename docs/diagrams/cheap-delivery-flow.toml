@@ -1,0 +1,46 @@
+# cheap-delivery communication: an HTTP client asks for the cheapest dispatch; the service reads the carriers, picks
+# the lowest cost and writes the dispatch with its outbox_events row in one MySQL transaction. No dependency, no relay.
+# Build: python3 ~/.claude/skills/arch-diagrams/scripts/build.py docs/diagrams/cheap-delivery-flow.toml
+
+[diagram]
+name = "cheap-delivery-flow"
+layout = "flow"
+theme = "default"
+title = "Cheap Delivery service communication"
+eyebrow = "cheap-delivery · communication"
+description = """One write request through the cheap-delivery service: an HTTP client asks for a dispatch, the service \
+prices the shipment with every carrier, keeps the lowest cost and writes the dispatch with its outbox_events row in \
+one MySQL transaction. It calls no dependency, and nothing relays the outbox yet."""
+
+[focal]
+name = "cheap-delivery"
+kind = "service"
+subtitle = "Lowest cost shipping"
+groups = [
+  ["Dispatches", "Lowest cost, list"],
+  ["Carriers", "Cost modalities"],
+  ["Shipments", "Distance, weight"],
+  ["Outbox", "Dispatch events"],
+]
+
+[[callers]]
+name = "API client"
+kind = "app"
+note = ["Postman collection,", "any HTTP client"]
+ask = "Dispatches"
+
+[[dependencies]]
+name = "No dependency call"
+note = "Standalone service"
+placeholder = true
+
+[store]
+name = "MySQL"
+tech = "mysql"
+note = ["carrier, dispatch,", "outbox_events"]
+kind = "database"
+write = "Writes dispatch + outbox"
+commit = "Commit"
+
+[legend]
+card = "Caller"
