@@ -1,0 +1,22 @@
+# cheap-delivery domain events (EventStorming): the command that raises the one event of the Dispatch aggregate. The
+# event is stored in outbox_events and no consumer subscribes to it, so the view has no reacting context.
+# Build: python3 ~/.claude/skills/arch-diagrams/scripts/build.py docs/diagrams/cheap-delivery-events.toml
+
+[diagram]
+name = "cheap-delivery-events"
+layout = "events"
+theme = "default"
+title = "Cheap Delivery domain events"
+eyebrow = "cheap-delivery · domain events"
+description = """EventStorming view: the cheap-delivery command that raises its domain event and the Dispatch \
+aggregate that owns it. No consumer reacts to it yet."""
+
+[events]
+own = "cheap-delivery"
+columns = ["actor", "command", "aggregate", "event"]
+
+[[flows]]
+actor = "API client"
+command = ["Dispatch with lowest cost", "DispatchWithLowestCost"]
+aggregate = "Dispatch"
+event = ["Dispatched with lowest cost", "DispatchedWithLowestCost"]
