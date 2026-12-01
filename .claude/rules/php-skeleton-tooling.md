@@ -144,7 +144,7 @@ and the audit signal for it is one grep: every `use` prefix resolved in `src/` h
 Gateway-, provider-, and protocol-specific libraries (`stripe/stripe-php`, `aws/aws-sdk-php`) are not canonical: add
 them per service when the matching driven adapter exists. Reuse of a tiny-blocks package goes through the
 `php-reusing-tiny-blocks` skill before reaching outside the ecosystem. Versions are resolved against Packagist at sync
-time and follow the dependency-policy cooldown in `CLAUDE.md` § Dependency policy, never declared in this rule.
+time, never declared in this rule.
 
 ### PHP extensions
 
@@ -159,7 +159,7 @@ documents the requirement. Either way a service that persists state and omits `e
 ### Stability and private repositories
 
 `minimum-stability` is `stable` with `prefer-stable` true. A service pinned to `dev` resolves development branches,
-which defeats the dependency-policy cooldown in `CLAUDE.md` § Dependency policy, and is a finding.
+and is a finding.
 
 Every private package declares its `repositories` entry. That is the portable invariant, and it is stated about the
 package, never about a particular vendor. The block itself is present exactly when the service declares at least one

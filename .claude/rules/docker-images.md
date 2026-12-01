@@ -130,7 +130,7 @@ Two kinds of upstream change move differently:
   No new directory appears, and the floating alias tracks the new patch.
 
 The invariant that stands: a new upstream minor or major starts a new sibling `<upstream-minor>/` subdirectory with its
-own `VERSION` at `1.0.0`, honoring the 7-day cooldown on the upstream pin. The step-by-step wiring (Makefile build,
+own `VERSION` at `1.0.0`. The step-by-step wiring (Makefile build,
 lint, scan, audit, efficiency, smoke, publish) lives in an authoring skill, not this rule. A scaffold family with no
 pinned upstream (like `images/runtimes/go/`) has no build unit and no `<upstream-minor>/` subdirectory yet. The
 subdirectory is born with its first Dockerfile.
@@ -244,7 +244,7 @@ runs once and exits, a local tooling image) may keep root as its last user, but 
 where it is declared, and it exposes no port. The review gate enforces this split per target: the audit stage keeps the
 non-root check active on every service target and exempts only the named root targets, and each `scripts/smoke` asserts
 non-root where the target's class requires it. Upstream images are pinned to an exact tag (patch version and distro
-release) and follow the 7-day dependency cooldown. Nothing app-specific enters the base-image repository. Every change
+release). Nothing app-specific enters the base-image repository. Every change
 runs the review gate (`make review`: lint, build, vulnerability scan, CIS audit, layer-efficiency check, and smoke)
 before consumers bump their pins, and any input change bumps `VERSION`. An upstream vulnerability finding that cannot be
 fixed locally (a vulnerable jar inside an upstream bundle) is accepted only through a suppression scoped to the single

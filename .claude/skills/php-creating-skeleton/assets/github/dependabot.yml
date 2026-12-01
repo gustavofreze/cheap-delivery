@@ -5,14 +5,6 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
-    # The dependency-policy cooldown in CLAUDE.md. Only a vendor the team maintains is exempt,
-    # never one the team merely consumes.
-    cooldown:
-      default-days: 7
-      exclude:
-        # One line per exempt vendor, never the joined row. Add the project's own Composer
-        # vendor as a second line beside this one.
-        - "tiny-blocks/*"
     commit-message:
       prefix: "build"
     open-pull-requests-limit: 0
@@ -30,8 +22,6 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
-    cooldown:
-      default-days: 7
     commit-message:
       prefix: "build"
     labels:

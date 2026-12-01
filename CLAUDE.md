@@ -45,10 +45,9 @@ looking at the file that answers it.
 `<RootNamespace>` is read whole, never composed of a vendor part and a service part. It may be one segment or two, and
 it need not contain `<vendor>`. Composing it breaks on both counts.
 
-Two values that look like they belong here do not, because they are not project values at all. A secret store, a public
+Some values that look like they belong here do not, because they are not project values at all. A secret store, a public
 apex domain, a CI secret name, and a tenant discriminator column are named where they are used, in the rule that needs
-them and in the file that holds them, rather than bound centrally. And the vendors exempt from the dependency cooldown
-are a property of the toolkit, not of the project. See § Dependency policy.
+them and in the file that holds them, rather than bound centrally.
 
 ### Where a token sits changes what it means
 
@@ -111,22 +110,6 @@ here.
 
 The HTTP contract lives in `docs/` mirrored in `openapi.yaml` (synchronization owned by `web-documentation`). Schema
 changes are forward-only Flyway files under `database/migrations/` (owned by `database-migration`).
-
-## Dependency policy
-
-NEVER install or upgrade to a package version released less than 7 days ago. The 7-day cooldown applies to every
-dependency manager used in this repo (`composer`, `npm`, `go get`, `pip`, etc.).
-
-Two vendors are exempt and may be installed or upgraded at any version, including same-day releases. The first is
-`tiny-blocks`, the package family this toolkit is built on, which is why the exemption travels with the toolkit rather
-than being declared per project. The second is the project's own `<vendor>`, whatever it resolves to. The principle
-behind both is the same: the team maintains those packages and therefore already knows what the release contains. A
-vendor the team merely consumes never qualifies, however much the team likes it. To exempt one more, add it here, in
-this paragraph, and say who maintains it.
-
-Before pinning a non-exception package version, verify the release date (e.g., on Packagist, npm registry, the GitHub
-release page) against `today - 7 days`. If the latest version is too recent, fall back to the previous published version
-that satisfies the cooldown and flag the fallback to the user.
 
 ## Global defaults
 
