@@ -258,9 +258,8 @@ are the coupling the template depends on.
 - `<bootstrap-file>`: the file excluded from the composer `review` script.
 - `<one short sentence describing what the service does>`: composer `description`.
 - `*` in every composer `require` and `require-dev` constraint: a placeholder, not a shipped value. Resolve each against
-  Packagist at scaffold time and pin it (`^7.15`), under the dependency-policy cooldown in the toolkit preamble
-  (`CLAUDE.md` § Dependency policy). A service left on `*` resolves to whatever is latest, which defeats that cooldown,
-  and `composer validate` warns on every one.
+  Packagist at scaffold time and pin it (`^7.15`). A service left on `*` resolves to whatever is latest, and
+  `composer validate` warns on every one.
 - `<auth-package>`: the private authentication package, owner and package segments together. It fills two coupled places
   in `composer.json`, the `require` key and the `repositories` VCS `url` (`https://github.com/<auth-package>`), and the
   same token fills both so a package named differently from the origin's still resolves. The two entries move together
@@ -343,11 +342,6 @@ Placeholders specific to the infra templates:
   Where the project carries no such token, delete that whole `env` block: no private package needs a build credential
   and the install resolves anonymously. The credential travels as a build secret, never as a baked `ARG`, an `ENV`, or a
   tracked file. The caller template names no secret, it passes `secrets: inherit`.
-- `<vendor>` in the `cooldown.exclude` list of `.github/dependabot.yml`: the template ships the literal `tiny-blocks/*`
-  and the project's own Composer vendor goes beside it as a second line. One exclude line per vendor, never the joined
-  row on a single line. Those two vendors are the whole exemption, both of them maintained in-house (`CLAUDE.md` §
-  Dependency policy). An exempt vendor is one the team maintains and never one it merely consumes, so a foreign vendor
-  there waives the cooldown that protects the service.
 - `<cloud-region>` in `docker/localstack/init-ready.d/*.sh`: the region the mock provisions into, the same value the
   application reads. It seeds `REGION`, and the guard on the next line makes `AWS_REGION` required when the hole is left
   empty, so the script fails loudly instead of assembling an ARN with an empty region. That guard is executable behavior

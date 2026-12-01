@@ -27,7 +27,7 @@ Target: the path to audit, or the whole service when none is named.
 
 - All rules under `.claude/rules/`, each file checked against the rule of its layer.
 - `CLAUDE.md`, both halves: the project's declarations and the reading table above the dividing line, and the portable
-  rules below it (token resolution, capability absence, commands, dependency policy, global defaults, authority). A rule
+  rules below it (token resolution, capability absence, commands, global defaults, authority). A rule
   stated in `CLAUDE.md` is audited exactly as one stated in a rule file.
 - The spec, via `php-reading-spec`, when business rule is in play.
 
