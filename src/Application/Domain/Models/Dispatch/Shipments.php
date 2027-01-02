@@ -31,11 +31,9 @@ final class Shipments extends Collection
 
     public function cheapest(): ?Shipment
     {
-        return $this
-            ->sortedByValue(
-                comparator: fn(Shipment $first, Shipment $second): int
-                    => ($first->cost->toFloat() <=> $second->cost->toFloat())
-            )
-            ->first();
+        return $this->lowest(
+            comparator: fn(Shipment $first, Shipment $second): int
+                => ($first->cost->toFloat() <=> $second->cost->toFloat())
+        );
     }
 }

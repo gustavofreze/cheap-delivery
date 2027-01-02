@@ -33,10 +33,8 @@ final readonly class DispatchesKeysetQuery
         $sort = SortClause::from(orders: $keyset->orders(), columns: $columns);
         $limit = $keyset->limit()->plusOne();
 
-        $where = $predicate->isEmpty() ? '' : sprintf('WHERE %s', $predicate->sql());
-
         $template = '%s %s ORDER BY %s LIMIT %d';
-        $sql = sprintf($template, Queries::BASE, $where, $sort->sql(), $limit->toInteger());
+        $sql = sprintf($template, Queries::BASE, $predicate->toWhere(), $sort->sql(), $limit->toInteger());
 
         return new DispatchesKeysetQuery(sql: $sql, parameters: $predicate->parameters());
     }

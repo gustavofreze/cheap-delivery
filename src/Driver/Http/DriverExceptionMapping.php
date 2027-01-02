@@ -25,49 +25,49 @@ final readonly class DriverExceptionMapping implements ExceptionMapping
             ->when(exceptionClass: NoCarriersAvailable::class)
             ->mapsTo(
                 code: 'NO_CARRIERS_AVAILABLE',
-                status: Code::NOT_FOUND->value,
+                status: Code::NOT_FOUND,
                 message: 'There are no carriers available for dispatch.'
             )
             ->when(exceptionClass: NoEligibleCarriers::class)
             ->mapsTo(
                 code: 'NO_ELIGIBLE_CARRIERS',
-                status: Code::CONFLICT->value,
+                status: Code::CONFLICT,
                 message: 'There are no eligible carriers for the dispatch.'
             )
             ->when(exceptionClass: WeightOutOfRange::class)
             ->resolvesWith(resolver: static fn(WeightOutOfRange $error): MappedError => new MappedError(
                 code: 'WEIGHT_OUT_OF_RANGE',
-                status: Code::UNPROCESSABLE_ENTITY->value,
+                status: Code::UNPROCESSABLE_ENTITY,
                 message: $error->getMessage()
             ))
             ->when(exceptionClass: DistanceOutOfRange::class)
             ->resolvesWith(resolver: static fn(DistanceOutOfRange $error): MappedError => new MappedError(
                 code: 'DISTANCE_OUT_OF_RANGE',
-                status: Code::UNPROCESSABLE_ENTITY->value,
+                status: Code::UNPROCESSABLE_ENTITY,
                 message: $error->getMessage()
             ))
             ->when(exceptionClass: NonPositiveValue::class)
             ->resolvesWith(resolver: static fn(NonPositiveValue $error): MappedError => new MappedError(
                 code: 'NON_POSITIVE_VALUE',
-                status: Code::UNPROCESSABLE_ENTITY->value,
+                status: Code::UNPROCESSABLE_ENTITY,
                 message: $error->getMessage()
             ))
             ->whenAny(exceptionClasses: [EmptyName::class, NameTooLong::class])
             ->resolvesWith(resolver: static fn(EmptyName|NameTooLong $error): MappedError => new MappedError(
                 code: 'INVALID_NAME',
-                status: Code::UNPROCESSABLE_ENTITY->value,
+                status: Code::UNPROCESSABLE_ENTITY,
                 message: $error->getMessage()
             ))
             ->when(exceptionClass: CarrierModalityNotSupported::class)
             ->mapsTo(
                 code: 'CARRIER_MODALITY_NOT_SUPPORTED',
-                status: Code::UNPROCESSABLE_ENTITY->value,
+                status: Code::UNPROCESSABLE_ENTITY,
                 message: 'A registered carrier declares a cost modality this service does not support.'
             )
             ->when(exceptionClass: InvalidRequest::class)
             ->resolvesWith(resolver: static fn(InvalidRequest $error): MappedError => new MappedError(
                 code: 'INVALID_REQUEST',
-                status: Code::UNPROCESSABLE_ENTITY->value,
+                status: Code::UNPROCESSABLE_ENTITY,
                 message: implode(', ', $error->messages)
             ));
     }
