@@ -9,6 +9,7 @@ use TinyBlocks\DockerContainer\MySQLDockerContainer;
 require_once __DIR__ . '/../vendor/autoload.php';
 
 BypassFinals::enable();
+BypassFinals::denyPaths(masks: ['*/vendor/respect/*']);
 
 $network = (string)(getenv('TEST_NETWORK') ?: 'cheap-delivery-test_default');
 $template = 'cheap-delivery-adm-test-%s';
