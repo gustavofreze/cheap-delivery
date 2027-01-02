@@ -9,9 +9,7 @@ use CheapDelivery\Application\Ports\Inbound\DispatchingWithLowestCost;
 use CheapDelivery\Application\Ports\Outbound\Carriers;
 use CheapDelivery\Application\Ports\Outbound\Dispatches;
 use CheapDelivery\Driven\Carrier\Repository\CarrierRepository;
-use CheapDelivery\Driven\Dispatch\Outbox\DispatchEventPayloadSerializer;
 use CheapDelivery\Driven\Dispatch\Outbox\DispatchEventTranslator;
-use CheapDelivery\Driven\Dispatch\Outbox\Event\DispatchedWithLowestCost;
 use CheapDelivery\Driven\Dispatch\Repository\DispatchRepository;
 use CheapDelivery\Driven\Shared\Database\MySql\MySqlEngine;
 use CheapDelivery\Driven\Shared\Database\RelationalConnection;
@@ -30,6 +28,7 @@ use TinyBlocks\Http\ErrorHandler\ErrorMiddleware;
 use TinyBlocks\Http\Logging\LogMiddleware;
 use TinyBlocks\HttpHealthCheck\DoctrineHealthCheck;
 use TinyBlocks\HttpHealthCheck\DrainMarker;
+use TinyBlocks\HttpHealthCheck\FailureLogger;
 use TinyBlocks\HttpHealthCheck\HealthChecks;
 use TinyBlocks\HttpHealthCheck\LivenessHandler;
 use TinyBlocks\HttpHealthCheck\ReadinessHandler;
@@ -39,9 +38,9 @@ use TinyBlocks\Logger\Redactions\SecretRedaction;
 use TinyBlocks\Logger\StreamLogger;
 use TinyBlocks\Mapper\Mapper;
 use TinyBlocks\Mapper\SnakeCase;
-use TinyBlocks\Mapper\Structured;
 use TinyBlocks\Outbox\DoctrineOutboxRepository;
 use TinyBlocks\Outbox\OutboxRepository;
+use TinyBlocks\Outbox\Serialization\PayloadSerializerReflection;
 use TinyBlocks\Outbox\Serialization\PayloadSerializers;
 
 use function DI\autowire;
@@ -90,14 +89,12 @@ final readonly class Dependencies
             Carriers::class             => autowire(CarrierRepository::class),
             Dispatches::class           => autowire(DispatchRepository::class),
             OutboxRepository::class     => static function (ContainerInterface $container): OutboxRepository {
-                $mapper = Mapper::create()
-                    ->withNaming(namingStrategy: SnakeCase::create())
-                    ->withMapping(type: DispatchedWithLowestCost::class, mapping: Structured::create());
+                $mapper = Mapper::create()->withNaming(namingStrategy: SnakeCase::create());
 
                 return new DoctrineOutboxRepository(
                     connection: $container->get(Connection::class),
                     serializers: PayloadSerializers::createFrom(
-                        elements: [new DispatchEventPayloadSerializer(mapper: $mapper)]
+                        elements: [new PayloadSerializerReflection()->withMapper(mapper: $mapper)]
                     ),
                     translators: IntegrationEventTranslators::createFrom(
                         elements: [new DispatchEventTranslator()]
@@ -137,8 +134,10 @@ final readonly class Dependencies
             ReadinessHandler::class => static function (ContainerInterface $container): ReadinessHandler {
                 $checks = HealthChecks::createFromEmpty()
                     ->withCritical(check: DoctrineHealthCheck::from(connection: $container->get(Connection::class)));
+                $failureLogger = FailureLogger::from(logger: $container->get(Logger::class));
 
-                return ReadinessHandler::from(checks: $checks, drainMarker: DrainMarker::default());
+                return ReadinessHandler::from(checks: $checks, drainMarker: DrainMarker::default())
+                    ->withFailureListener(listener: $failureLogger);
             }
         ];
     }
